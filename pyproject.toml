@@ -1,0 +1,54 @@
+# 本项目复用 openpi 的 uv 环境，不独立管理依赖
+# 运行方式: cd /root/openpi && uv run --directory /root/openpi python -m openpi_analyzer.cli ...
+
+[project]
+name = "openpi-inference-analyzer"
+version = "0.1.0"
+description = "Analyze and validate OpenPI model inference results (uses openpi's uv environment)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "OpenPI Inference Analyzer Team"}
+]
+keywords = ["robotics", "inference", "analysis", "openpi", "vla"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# 不声明依赖 - 复用 openpi 环境中已安装的包
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.8.6",
+]
+
+[project.scripts]
+openpi-analyze = "openpi_analyzer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/openpi/openpi-inference-analyzer"
+Documentation = "https://github.com/openpi/openpi-inference-analyzer/docs"
+Repository = "https://github.com/openpi/openpi-inference-analyzer"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openpi_analyzer"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
